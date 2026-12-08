@@ -1,3 +1,5 @@
+Link penjelasan autentikasi: https://www.awesomescreenshot.com/video/59010286?key=0ca6571af1cfe9042e55ba45a5db70f0
+
 ## Apa itu React Native
 
 React Native adalah framework open source yang dibuat oleh Meta(Facebook) untuk membuat aplikasi mobile (android dan ios) menggunakan React Js dan Javascript/Typescript. Keunggulan dari menggunakan react native adalah:
