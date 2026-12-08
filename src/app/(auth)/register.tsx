@@ -6,7 +6,7 @@ import {
     CircleDot,
     HardHat,
     Lock,
-    Phone,
+    Mail,
     User,
     Check,
     EyeOff,
@@ -18,6 +18,11 @@ import { router, Link } from 'expo-router';
 import { useState } from 'react';
 import { InputField } from '@/components/input-field';
 import { Button } from '@/components/button';
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+} from 'firebase/auth';
+import { auth } from '../../../firebaseConfig';
 
 type Role = 'owner' | 'mandor';
 
@@ -65,6 +70,40 @@ function RoleCard({
 export default function RegisterScreen() {
     const [show, setShow] = useState(false);
     const [role, setRole] = useState<Role>('owner');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState<string | null>(null);
+
+    const submitRegister = () => {
+        setError(null);
+        if (email.trim().length === 0) {
+            setError('Email tidak boleh kosong');
+            return;
+        }
+        if (password.trim().length === 0) {
+            setError('Password tidak boleh kosong');
+            return;
+        }
+        if (email.length < 10) {
+            setError('Email minimal 10 huruf');
+            return;
+        }
+        if (password.length < 6) {
+            setError('Kata Sandi minimal 6 huruf');
+            return;
+        }
+
+        createUserWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+                console.log('success register: ', user);
+                router.replace('/');
+            })
+            .catch((error) => {
+                setError(error.code);
+                console.log('error: ', error);
+            });
+    };
 
     return (
         <SafeAreaView>
@@ -115,19 +154,22 @@ export default function RegisterScreen() {
                         placeholder='Masukkan nama lengkap anda'
                     />
 
-                    {/* nomor hp */}
+                    {/* email */}
                     <InputField
-                        label='Nomor Hp'
-                        icon={Phone}
-                        keyboardType='number-pad'
-                        placeholder='Masukkan nomor hp anda'
+                        label='Email'
+                        icon={Mail}
+                        value={email}
+                        placeholder='Masukkan email anda'
+                        onChangeText={setEmail}
                     />
 
                     {/* kata sandi */}
                     <InputField
                         label='Kata Sandi'
                         icon={Lock}
+                        value={password}
                         placeholder='Masukkan kata sandi anda'
+                        onChangeText={setPassword}
                         secureTextEntry={!show}
                         right={
                             <Pressable
@@ -139,6 +181,12 @@ export default function RegisterScreen() {
                         }
                     />
                 </View>
+
+                {error && (
+                    <Text className='mt-4 text-red-500 font-jakarta-medium text-sm'>
+                        {error}
+                    </Text>
+                )}
 
                 <View className='mt-8 flex flex-row items-center gap-x-[10px]'>
                     <View className='flex size-[18px] items-center justify-center rounded-md bg-primary'>
@@ -154,7 +202,7 @@ export default function RegisterScreen() {
                 <Button
                     value='Daftar Sekarang'
                     icon={ArrowRight}
-                    onPress={() => router.replace('/')}
+                    onPress={submitRegister}
                     className='mt-10'
                 />
 

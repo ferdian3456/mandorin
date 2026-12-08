@@ -1,21 +1,52 @@
 import { View, Text, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
-import {
-    HardHat,
-    Smartphone,
-    Lock,
-    EyeOff,
-    ArrowRight,
-} from '@/components/icons';
+import { HardHat, Mail, Lock, EyeOff, ArrowRight } from '@/components/icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { Link, router } from 'expo-router';
 import { InputField } from '@/components/input-field';
 import { Button } from '@/components/button';
 
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../../../firebaseConfig';
+
 export default function LoginScreen() {
     const [show, setShow] = useState(false);
+    const [email, setEmail] = useState('');
+    const [error, setError] = useState<string | null>(null);
+    const [password, setPassword] = useState('');
+
+    const submitLogin = () => {
+        setError(null);
+        if (email.trim().length === 0) {
+            setError('Email tidak boleh kosong');
+            return;
+        }
+        if (password.trim().length === 0) {
+            setError('Password tidak boleh kosong');
+            return;
+        }
+        if (email.length < 10) {
+            setError('Email minimal 10 huruf');
+            return;
+        }
+        if (password.length < 6) {
+            setError('Kata Sandi minimal 6 huruf');
+            return;
+        }
+
+        signInWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+                console.log('success signin: ', user);
+                router.replace('/');
+            })
+            .catch((error) => {
+                setError(error.code);
+                console.log('error: ', error);
+            });
+    };
 
     return (
         <SafeAreaView>
@@ -59,18 +90,19 @@ export default function LoginScreen() {
                         Masuk ke Akun
                     </Text>
                     <Text className='font-jakarta text-sm text-muted'>
-                        Gunakan nomor HP yang terdaftar untuk melanjutkan proyek
-                        kamu.
+                        Gunakan email anda yang terdaftar untuk melanjutkan
+                        proyek kamu.
                     </Text>
                 </View>
 
                 {/* input form */}
                 <View className='mt-[1.125rem] flex gap-y-4'>
                     <InputField
-                        label='Nomor HP'
-                        icon={Smartphone}
-                        keyboardType='number-pad'
-                        placeholder='Masukkan nomor hp anda'
+                        label='Email'
+                        icon={Mail}
+                        placeholder='Masukkan email anda'
+                        value={email}
+                        onChangeText={setEmail}
                     />
 
                     <InputField
@@ -78,6 +110,8 @@ export default function LoginScreen() {
                         icon={Lock}
                         placeholder='Masukkan kata sandi anda'
                         secureTextEntry={!show}
+                        value={password}
+                        onChangeText={setPassword}
                         right={
                             <Pressable
                                 onPress={() => setShow(!show)}
@@ -90,8 +124,13 @@ export default function LoginScreen() {
                 </View>
 
                 {/* lupa sandi */}
-                <View className='mt-5 flex items-end'>
-                    <Text className='font-jakarta-semibold text-sm text-primary'>
+                <View className='mt-5 flex flex-row'>
+                    {error && (
+                        <Text className='text-red-500 font-jakarta-medium text-sm'>
+                            {error}
+                        </Text>
+                    )}
+                    <Text className='ml-auto font-jakarta-semibold text-sm text-primary'>
                         Lupa sandi?
                     </Text>
                 </View>
@@ -100,7 +139,7 @@ export default function LoginScreen() {
                 <Button
                     value='Masuk'
                     icon={ArrowRight}
-                    onPress={() => router.replace('/')}
+                    onPress={submitLogin}
                     className='mt-4'
                 />
 

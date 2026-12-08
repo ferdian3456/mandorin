@@ -25,6 +25,7 @@ import {
     SlidersHorizontal,
     Star,
     FileText,
+    Mail,
 } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { cssInterop } from 'nativewind';
@@ -63,6 +64,7 @@ const withClassName = (icon: LucideIcon) =>
     SlidersHorizontal,
     Star,
     FileText,
+    Mail,
 ].forEach(withClassName);
 
 export {
@@ -91,4 +93,5 @@ export {
     SlidersHorizontal,
     Star,
     FileText,
+    Mail,
 };
