@@ -39,7 +39,8 @@ module.exports = {
             hero: ['28px', '34px'],
         },
         fontFamily: {
-            sans: ['PlusJakartaSans_400Regular'],
+            // bukan "sans": preset nativewind mendefinisikan font-sans sendiri (system font)
+            regular: ['PlusJakartaSans_400Regular'],
             medium: ['PlusJakartaSans_500Medium'],
             semibold: ['PlusJakartaSans_600SemiBold'],
             bold: ['PlusJakartaSans_700Bold'],
