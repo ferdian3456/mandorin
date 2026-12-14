@@ -38,7 +38,7 @@ export default function Welcome() {
                 className='absolute inset-x-0 bottom-0 rounded-t-modal bg-white px-gutter pt-8'
                 style={{ paddingBottom: insets.bottom + 16 }}
             >
-                <Text className='text-[34px] font-bold leading-[40px] tracking-tight text-ink'>
+                <Text className='text-hero font-bold leading-[40px] tracking-tight text-ink'>
                     Mandor yang tepat, proyek yang tepat.
                 </Text>
                 <Text className='mt-3.5 text-body text-ink-soft'>
