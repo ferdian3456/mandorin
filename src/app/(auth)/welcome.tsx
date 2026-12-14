@@ -41,7 +41,7 @@ export default function Welcome() {
                 <Text className='text-hero font-bold leading-[40px] tracking-tight text-ink'>
                     Mandor yang tepat, proyek yang tepat.
                 </Text>
-                <Text className='mt-3.5 text-body text-ink-soft'>
+                <Text className='mt-3 text-body text-ink-soft'>
                     Progres terpantau, upah pasti cair. Pemilik dan mandor
                     sama-sama tenang.
                 </Text>
