@@ -20,7 +20,10 @@ export default function Register() {
                         <Text className='text-small text-ink-soft'>
                             Sudah punya akun?{' '}
                         </Text>
-                        <Text className='font-bold text-small text-primary-700'>
+                        <Text
+                            className='font-bold text-small text-primary-700'
+                            onPress={() => router.push('/login')}
+                        >
                             Masuk
                         </Text>
                     </View>

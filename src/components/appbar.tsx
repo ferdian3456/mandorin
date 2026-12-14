@@ -15,7 +15,11 @@ export function AppBar({ title, className = '', border }: AppBarProps) {
             className={`mt-4 h-10 flex-row items-center justify-center px-gutter ${className}`}
         >
             <Pressable
-                onPress={() => router.back()}
+                onPress={() =>
+                    router.canGoBack()
+                        ? router.back()
+                        : router.replace('/welcome')
+                }
                 hitSlop={12}
                 className={`absolute left-gutter ${border ? 'size-10 items-center justify-center rounded-full border border-line bg-white' : ''}`}
             >

@@ -55,7 +55,10 @@ export default function Welcome() {
                         <Text className='text-body text-ink-soft'>
                             Sudah punya akun?
                         </Text>
-                        <Text className='text-body font-bold text-primary-700'>
+                        <Text
+                            className='text-body font-bold text-primary-700'
+                            onPress={() => router.push('/login')}
+                        >
                             Masuk
                         </Text>
                     </View>
