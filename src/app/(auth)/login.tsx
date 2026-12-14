@@ -36,7 +36,10 @@ export default function Login() {
 
             <TextField label='Email' className='mt-6' />
             <TextField label='Password' className='mt-4' />
-            <Text className='text-caption text-primary-700 font-bold text-right mt-4'>
+            <Text
+                className='text-caption text-primary-700 font-bold text-right mt-4'
+                onPress={() => router.push('/forgot-password')}
+            >
                 Lupa Password?
             </Text>
         </Screen>
