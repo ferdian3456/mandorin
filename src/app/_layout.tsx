@@ -12,8 +12,6 @@ import {
     PlusJakartaSans_700Bold,
 } from '@expo-google-fonts/plus-jakarta-sans';
 import * as SplashScreen from 'expo-splash-screen';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../../firebaseConfig';
 
 // biar bisa styling expo image pake nativewind
 cssInterop(Image, { className: 'style' });
@@ -35,17 +33,6 @@ export default function RootLayout() {
             // kalau sudah diload maka baru dihide splash screenya
             SplashScreen.hideAsync();
         }
-    }, [loaded, error]);
-
-    useEffect(() => {
-        // kalau font belum diload maka jgn diarahin dlu.
-        if (!loaded && !error) {
-            return;
-        }
-
-        return onAuthStateChanged(auth, (user) => {
-            router.replace(user ? '/' : '/login');
-        });
     }, [loaded, error]);
 
     if (!loaded && !error) {
