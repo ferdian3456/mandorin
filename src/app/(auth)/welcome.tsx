@@ -12,7 +12,7 @@ export default function Welcome() {
         <View className='flex-1 bg-white'>
             {/* foto */}
             <Image
-                source={require('../../assets/images/welcome-hero.jpg')}
+                source={require('../../../assets/images/welcome-hero.jpg')}
                 contentFit='cover'
                 contentPosition='top'
                 className='absolute left-0 top-0 h-[68%] w-full'
@@ -24,7 +24,7 @@ export default function Welcome() {
                 style={{ paddingTop: insets.top + 16 }}
             >
                 <Image
-                    source={require('../../assets/images/logo-mark-brand.svg')}
+                    source={require('../../../assets/images/logo-mark-brand.svg')}
                     contentFit='contain'
                     className='h-6 w-10'
                 />
@@ -47,8 +47,11 @@ export default function Welcome() {
                 </Text>
 
                 <View className='mt-8'>
-                    <Button value='Mulai sekarang' />
-                    <View className='h-12 flex-row items-center justify-center gap-x-1'>
+                    <Button
+                        value='Mulai sekarang'
+                        onPress={() => router.push('/register')}
+                    />
+                    <View className='my-3 flex-row items-center justify-center gap-x-1'>
                         <Text className='text-body text-ink-soft'>
                             Sudah punya akun?
                         </Text>

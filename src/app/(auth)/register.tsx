@@ -1,0 +1,50 @@
+import { Screen } from '@/components/screen';
+import { Text } from '@/components/text';
+import { AppBar } from '@/components/appbar';
+import { TextField } from '@/components/textfield';
+import { Button } from '@/components/button';
+import { View } from 'react-native';
+import { router } from 'expo-router';
+
+export default function Register() {
+    return (
+        <Screen
+            header={<AppBar />}
+            footer={
+                <>
+                    <Button
+                        value='Lanjut'
+                        onPress={() => router.push('/create-password')}
+                    />
+                    <View className='my-3 flex flex-row justify-center items-center'>
+                        <Text className='text-small text-ink-soft'>
+                            Sudah punya akun?{' '}
+                        </Text>
+                        <Text className='font-bold text-small text-primary-700'>
+                            Masuk
+                        </Text>
+                    </View>
+                </>
+            }
+        >
+            <Text className='mt-6 text-display font-bold text-ink'>
+                Kenalan dulu, yuk.
+            </Text>
+            <Text className='mt-2 text-body text-ink-soft'>
+                Cukup dua data. Profil lengkap bisa nanti.
+            </Text>
+            <TextField label='Nama lengkap' className='mt-6' />
+            <TextField label='Email' className='mt-4' />
+            <Text className='mt-5 text-small text-ink-soft'>
+                Dengan lanjut, kamu setuju dengan{' '}
+                <Text className='font-bold text-small text-primary-700'>
+                    Syarat dan Ketentuan
+                </Text>{' '}
+                serta{' '}
+                <Text className='font-bold text-small text-primary-700'>
+                    Kebijakan Privasi
+                </Text>
+            </Text>
+        </Screen>
+    );
+}
