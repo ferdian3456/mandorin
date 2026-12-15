@@ -83,7 +83,7 @@ export default function Home() {
 
                     {/* milestone */}
                     <View className='flex-1 rounded-card bg-surface px-2.5 py-3'>
-                        <Receipt size={28} />
+                        <ClipboardText size={28} />
                         <Text
                             numberOfLines={1}
                             className='mt-2.5 text-label font-bold text-ink'
