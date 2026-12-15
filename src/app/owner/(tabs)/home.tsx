@@ -13,7 +13,7 @@ import { View } from 'react-native';
 
 export default function Home() {
     return (
-        <Screen scroll>
+        <Screen scroll edges={['top']} className='pb-6'>
             <View className='flex-row items-center justify-between mt-5'>
                 <Text className='text-title font-bold text-ink'>
                     Selamat pagi,{'\n'}Pak Budi

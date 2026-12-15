@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Edge, SafeAreaView } from 'react-native-safe-area-context';
 
 type ScreenProps = {
     children: ReactNode;
@@ -8,6 +8,7 @@ type ScreenProps = {
     footer?: ReactNode;
     scroll?: boolean;
     className?: string;
+    edges?: Edge[];
 };
 
 export function Screen({
@@ -16,15 +17,20 @@ export function Screen({
     footer,
     scroll = false,
     className = '',
+    edges,
 }: ScreenProps) {
     return (
-        <SafeAreaView style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
+        <SafeAreaView
+            edges={edges}
+            style={{ flex: 1, backgroundColor: '#FFFFFF' }}
+        >
             {header}
             {scroll ? (
                 <ScrollView
                     className='flex-1'
                     contentContainerClassName={`px-gutter ${className}`}
                     keyboardShouldPersistTaps='handled'
+                    showsVerticalScrollIndicator={false}
                 >
                     {children}
                 </ScrollView>
