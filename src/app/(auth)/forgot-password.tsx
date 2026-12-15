@@ -13,7 +13,7 @@ export default function ForgotPassword() {
                 <Button
                     value='Lanjut'
                     className='mb-3'
-                    onPress={() => router.push('/select-role')}
+                    onPress={() => router.push('/verify-otp')}
                 />
             }
         >
