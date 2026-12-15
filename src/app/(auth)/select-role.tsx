@@ -4,6 +4,7 @@ import { HardHat, House } from '@/components/icons';
 import { Screen } from '@/components/screen';
 import { Text } from '@/components/text';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -14,7 +15,11 @@ export default function SelectRole() {
         <Screen
             header={<AppBar />}
             footer={
-                <Button value='Lanjut sebagai pemilik rumah' className='mb-3' />
+                <Button
+                    value={`Lanjut sebagai ${isOwner ? 'pemilik rumah' : 'mandor'} `}
+                    className='mb-3'
+                    onPress={() => router.replace('/owner/home')}
+                />
             }
         >
             <Text className='mt-6 text-display font-bold text-ink'>

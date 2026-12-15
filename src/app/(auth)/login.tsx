@@ -14,7 +14,7 @@ export default function Login() {
                 <>
                     <Button
                         value='Lanjut'
-                        onPress={() => router.push('/create-password')}
+                        onPress={() => router.replace('/owner/home')}
                     />
                     <View className='my-3 flex flex-row justify-center items-center'>
                         <Text className='text-small text-ink-soft'>
