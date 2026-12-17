@@ -18,13 +18,13 @@ export default function Home() {
                 <Text className='text-title font-bold text-ink'>
                     Selamat pagi,{'\n'}Pak Budi
                 </Text>
-                <View className='p-3 rounded-full bg-[#F0F0F0]'>
+                <View className='p-3 rounded-full bg-surface'>
                     <Bell size={24} />
                 </View>
             </View>
 
             {/* card */}
-            <View className='mt-4 rounded-sheet bg-primary pb-5 pl-[15px] pr-3.5 pt-3.5'>
+            <View className='mt-4 rounded-sheet bg-primary p-4'>
                 <View className='flex flex-row justify-between'>
                     <Text className=' text-white text-label font-semibold'>
                         Dana ditampung

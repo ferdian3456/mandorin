@@ -11,9 +11,9 @@ export function Button({ value, onPress, className = '' }: ButtonProps) {
     return (
         <Pressable
             onPress={onPress}
-            className={`h-12 w-full items-center justify-center rounded-field bg-primary active:bg-primary-600 ${className}`}
+            className={`w-full items-center justify-center rounded-field bg-primary py-3 active:bg-primary-600 ${className}`}
         >
-            <Text className='text-label font-bold text-white'>{value}</Text>
+            <Text className='text-label font-bold leading-6 text-white'>{value}</Text>
         </Pressable>
     );
 }

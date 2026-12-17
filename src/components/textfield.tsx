@@ -28,7 +28,7 @@ export function TextField({
             <TextInput
                 placeholderTextColor='#6B6B6B'
                 selectionColor='#E4572E'
-                className={`h-11 rounded-field border-1.5 bg-white px-4 font-regular text-body text-ink ${border}`}
+                className={`rounded-field border-1.5 bg-white px-4 py-2.5 font-regular text-body text-ink ${border}`}
                 {...props}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
