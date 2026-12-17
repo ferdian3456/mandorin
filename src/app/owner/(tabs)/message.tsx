@@ -44,20 +44,20 @@ export default function Message() {
                     />
                     <View className='flex-1'>
                         <View className='flex flex-1 items-center  flex-row justify-between gap-x-2'>
-                            <Text className='text-ink font-bold text-small'>
+                            <Text className='text-ink font-bold text-label'>
                                 Dedi Supriyadi
                             </Text>
                             <View className='bg-surface rounded-sm px-2 py-[2px]'>
-                                <Text className='text-tiny text-ink-soft font-semibold'>
+                                <Text className='text-caption text-ink-soft font-semibold'>
                                     Kebayoran
                                 </Text>
                             </View>
-                            <Text className='ml-auto text-primary-700 text-tiny font-bold'>
+                            <Text className='ml-auto text-primary-700 text-caption font-bold'>
                                 09.41
                             </Text>
                         </View>
                         <View className='mt-[2px] flex flex-row justify-between items-center'>
-                            <Text className='font-semibold text-ink text-caption'>
+                            <Text className='font-semibold text-ink text-small'>
                                 Foto besi lantai 2 sudah saya unggah, Pak.
                             </Text>
                             <View className='size-5 bg-primary-600 rounded-full items-center justify-center'>
@@ -79,20 +79,20 @@ export default function Message() {
                     />
                     <View className='flex-1'>
                         <View className='flex flex-1 items-center  flex-row justify-between gap-x-2'>
-                            <Text className='text-ink font-bold text-small'>
+                            <Text className='text-ink font-bold text-label'>
                                 Ahmad Fauzi
                             </Text>
                             <View className='bg-surface rounded-sm px-2 py-[2px]'>
-                                <Text className='text-tiny text-ink-soft font-semibold'>
+                                <Text className='text-caption text-ink-soft font-semibold'>
                                     Kebayoran
                                 </Text>
                             </View>
-                            <Text className='ml-auto text-ink-soft text-tiny '>
+                            <Text className='ml-auto text-ink-soft text-caption '>
                                 Kemarin
                             </Text>
                         </View>
                         <View className='mt-[2px] flex flex-row justify-between'>
-                            <Text className=' text-ink-soft text-caption'>
+                            <Text className=' text-ink-soft text-small'>
                                 Baik Pak, saya bisa survei Sabtu pagi.
                             </Text>
                         </View>
@@ -109,20 +109,20 @@ export default function Message() {
                     />
                     <View className='flex-1'>
                         <View className='flex flex-1 items-center  flex-row justify-between gap-x-2'>
-                            <Text className='text-ink font-bold text-small'>
+                            <Text className='text-ink font-bold text-label'>
                                 Slamet Riyadi
                             </Text>
                             <View className='bg-surface rounded-sm px-2 py-[2px]'>
-                                <Text className='text-tiny text-ink-soft font-semibold'>
+                                <Text className='text-caption text-ink-soft font-semibold'>
                                     Kebayoran
                                 </Text>
                             </View>
-                            <Text className='ml-auto text-ink-soft text-tiny '>
+                            <Text className='ml-auto text-ink-soft text-caption '>
                                 Sel
                             </Text>
                         </View>
                         <View className='mt-[2px] flex flex-row justify-between'>
-                            <Text className=' text-ink-soft text-caption'>
+                            <Text className=' text-ink-soft text-small'>
                                 Anda: Apakah harga sudah termasuk cat?
                             </Text>
                         </View>
@@ -138,20 +138,20 @@ export default function Message() {
                     </View>
                     <View className='flex-1'>
                         <View className='flex flex-1 items-center  flex-row justify-between gap-x-2'>
-                            <Text className='text-ink font-bold text-small'>
+                            <Text className='text-ink font-bold text-label'>
                                 Bambang Hartono
                             </Text>
                             <View className='bg-surface rounded-sm px-2 py-[2px]'>
-                                <Text className='text-tiny text-ink-soft font-semibold'>
+                                <Text className='text-caption text-ink-soft font-semibold'>
                                     Kebayoran
                                 </Text>
                             </View>
-                            <Text className='ml-auto text-ink-soft text-tiny '>
+                            <Text className='ml-auto text-ink-soft text-caption '>
                                 3 Des
                             </Text>
                         </View>
                         <View className='mt-[2px] flex flex-row justify-between'>
-                            <Text className=' text-ink-soft text-caption'>
+                            <Text className=' text-ink-soft text-small'>
                                 Terima kasih, penawaran sudah saya kirim.
                             </Text>
                         </View>
