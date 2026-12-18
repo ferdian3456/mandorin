@@ -5,6 +5,7 @@ import { Button } from '@/components/button';
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { TextField } from '@/components/textfield';
+import { GoogleIcon } from '@/components/icons';
 
 export default function Login() {
     return (
@@ -12,15 +13,14 @@ export default function Login() {
             header={<AppBar />}
             footer={
                 <>
-                    <Button
-                        value='Lanjut'
-                        onPress={() => router.replace('/owner/home')}
-                    />
                     <View className='my-3 flex flex-row justify-center items-center'>
                         <Text className='text-small text-ink-soft'>
                             Belum punya akun?{' '}
                         </Text>
-                        <Text className='font-bold text-small text-primary-700'>
+                        <Text
+                            className='font-bold text-small text-primary-700'
+                            onPress={() => router.push('/register')}
+                        >
                             Daftar
                         </Text>
                     </View>
@@ -42,6 +42,27 @@ export default function Login() {
             >
                 Lupa Password?
             </Text>
+            <Button
+                value='Lanjut'
+                onPress={() => router.replace('/owner/home')}
+                className='mt-6'
+            />
+
+            {/* atau */}
+            <View className='flex-row items-center gap-3 mt-5'>
+                <View className='h-px flex-1 bg-line' />
+                <Text className='text-caption font-semibold leading-4 text-ink-soft'>
+                    atau
+                </Text>
+                <View className='h-px flex-1 bg-line' />
+            </View>
+
+            <Button
+                icon={<GoogleIcon />}
+                value='Masuk dengan Google'
+                className='mt-5'
+                variant='outline'
+            />
         </Screen>
     );
 }
