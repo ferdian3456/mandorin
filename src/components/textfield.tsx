@@ -1,27 +1,16 @@
 import { Eye, EyeSlash } from '@/components/icons';
 import { useEffect, useState } from 'react';
 import { View, Text, TextInput, TextInputProps, Pressable } from 'react-native';
-import Animated, {
-    Easing,
-    useAnimatedStyle,
-    useReducedMotion,
-    useSharedValue,
-    withSequence,
-    withTiming,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { useShake } from '@/hooks/useShake';
 
 const INK_SOFT = '#6B6B6B';
-
-// shake: gelombang sinus yang meredam
-const SHAKE_DISTANCE = 4; // px, simpangan terjauh
-const SHAKE_CYCLES = 2; // jumlah ayunan kiri-kanan
-const SHAKE_DURATION = 500; // ms
 
 type TextFieldProps = TextInputProps & {
     label: string;
     error?: string;
     password?: boolean;
-    shakeKey?: number; // isi dengan submitCount dari useForm
+    shakeKey?: number;
 };
 
 export function TextField({
@@ -36,29 +25,11 @@ export function TextField({
 }: TextFieldProps) {
     const [focused, setFocused] = useState(false);
     const [hidden, setHidden] = useState(true);
-    const progress = useSharedValue(1);
-    const reducedMotion = useReducedMotion();
+    const { shake, shakeStyle } = useShake();
 
     useEffect(() => {
-        if (shakeKey === 0 || !error || reducedMotion) return;
-        progress.set(
-            withSequence(
-                withTiming(0, { duration: 0 }),
-                withTiming(1, {
-                    duration: SHAKE_DURATION,
-                    easing: Easing.linear,
-                }),
-            ),
-        );
-        // sengaja hanya bergantung pada shakeKey: getar hanya saat submit
+        if (shakeKey > 0 && error) shake();
     }, [shakeKey]);
-
-    const shakeStyle = useAnimatedStyle(() => {
-        const p = progress.get();
-        const wave = Math.sin(p * Math.PI * 2 * SHAKE_CYCLES);
-        const decay = 1 - p;
-        return { transform: [{ translateX: wave * decay * SHAKE_DISTANCE }] };
-    });
 
     const border = error
         ? 'border-danger'
@@ -102,9 +73,7 @@ export function TextField({
             </Animated.View>
 
             {error ? (
-                <Text className='mt-1 text-caption font-semibold text-danger'>
-                    {error}
-                </Text>
+                <Text className='mt-1 text-small text-danger'>{error}</Text>
             ) : null}
         </View>
     );

@@ -11,7 +11,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { applyApiErrors } from '@/lib/applyApiErrors';
 import { SignUpForm, signUpSchema } from '@/schemas/auth';
 import { startSignup } from '@/services/auth';
-import { saveSignupToken } from '@/lib/token';
 
 export default function Register() {
     const {
@@ -31,8 +30,14 @@ export default function Register() {
                 values.email,
                 values.password,
             );
-            await saveSignupToken(res.sessionId);
-            router.replace('/verify-otp');
+            router.push({
+                pathname: '/verify-otp',
+                params: {
+                    sessionId: res.sessionId,
+                    email: values.email,
+                    otpExpiresAt: String(res.otpExpiresAt),
+                },
+            });
         } catch (e) {
             applyApiErrors(e, {
                 fields: ['fullname', 'email', 'password'],
