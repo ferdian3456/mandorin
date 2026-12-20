@@ -6,8 +6,38 @@ import { View } from 'react-native';
 import { router } from 'expo-router';
 import { TextField } from '@/components/textfield';
 import { GoogleIcon } from '@/components/icons';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { applyApiErrors } from '@/lib/applyApiErrors';
+import { saveTokens } from '@/lib/token';
+import { signIn } from '@/services/auth';
+import { signInSchema, SignInForm } from '@/schemas/auth';
 
 export default function Login() {
+    const {
+        control,
+        handleSubmit,
+        setError,
+        formState: { errors, isSubmitting, submitCount },
+    } = useForm<SignInForm>({
+        resolver: zodResolver(signInSchema),
+        defaultValues: { email: '', password: '' },
+    });
+
+    async function onSubmit(values: SignInForm) {
+        try {
+            const res = await signIn(values.email, values.password);
+            await saveTokens(res.accessToken, res.refreshToken);
+            router.replace('/owner/home');
+        } catch (e) {
+            applyApiErrors(e, {
+                fields: ['email', 'password'],
+                setFieldError: (field, message) =>
+                    setError(field as keyof SignInForm, { message }),
+            });
+        }
+    }
+
     return (
         <Screen
             header={<AppBar />}
@@ -34,8 +64,42 @@ export default function Login() {
                 Pakai email dan password kamu.
             </Text>
 
-            <TextField label='Email' className='mt-6' />
-            <TextField label='Password' className='mt-4' />
+            <Controller
+                control={control}
+                name='email'
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <TextField
+                        label='Email'
+                        className='mt-6'
+                        value={value}
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                        keyboardType='email-address'
+                        autoCapitalize='none'
+                        autoComplete='email'
+                        error={errors.email?.message}
+                        shakeKey={submitCount}
+                    />
+                )}
+            />
+            <Controller
+                control={control}
+                name='password'
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <TextField
+                        label='Password'
+                        className='mt-4'
+                        value={value}
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                        password
+                        autoCapitalize='none'
+                        autoComplete='password'
+                        error={errors.password?.message}
+                        shakeKey={submitCount}
+                    />
+                )}
+            />
             <Text
                 className='text-caption text-primary-700 font-bold text-right mt-4'
                 onPress={() => router.push('/forgot-password')}
@@ -43,9 +107,12 @@ export default function Login() {
                 Lupa Password?
             </Text>
             <Button
-                value='Lanjut'
-                onPress={() => router.replace('/owner/home')}
-                className='mt-6'
+                value={isSubmitting ? 'Memproses...' : 'Lanjut'}
+                onPress={() => {
+                    if (isSubmitting) return;
+                    handleSubmit(onSubmit)();
+                }}
+                className={`mt-6 ${isSubmitting ? 'opacity-60' : ''}`}
             />
 
             {/* atau */}

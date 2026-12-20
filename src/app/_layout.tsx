@@ -13,6 +13,7 @@ import {
     PlusJakartaSans_800ExtraBold,
 } from '@expo-google-fonts/plus-jakarta-sans';
 import * as SplashScreen from 'expo-splash-screen';
+import Toast from 'react-native-toast-message';
 
 // biar bisa styling expo image pake nativewind
 cssInterop(Image, { className: 'style' });
@@ -42,11 +43,14 @@ export default function RootLayout() {
     }
 
     return (
-        <Stack
-            screenOptions={{
-                headerShown: false,
-                contentStyle: { backgroundColor: '#FFFFFF' },
-            }}
-        />
+        <>
+            <Stack
+                screenOptions={{
+                    headerShown: false,
+                    contentStyle: { backgroundColor: '#FFFFFF' },
+                }}
+            />
+            <Toast />
+        </>
     );
 }
