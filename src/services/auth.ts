@@ -35,3 +35,24 @@ export function verifyOtp(
         body: { sessionId, otp, type },
     });
 }
+
+export type SelecRoleResponse = {
+    userId: string;
+    fullname: string;
+    email: string;
+    settings: JSON;
+    createdAt: string;
+    updatedAt: string;
+    accessToken: string;
+    accessTokenExpiresIn: number;
+    refreshToken: string;
+    refreshTokenExpiresIn: number;
+    tokenType: string;
+};
+
+export function selectRole(sessionId: string, role: 'owner' | 'mandor') {
+    return request<SelecRoleResponse>('/auth/signup/select-role', {
+        method: 'POST',
+        body: { sessionId, role },
+    });
+}

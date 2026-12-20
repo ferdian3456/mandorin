@@ -4,21 +4,65 @@ import { HardHat, House } from '@/components/icons';
 import { Screen } from '@/components/screen';
 import { Text } from '@/components/text';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { applyApiErrors } from '@/lib/applyApiErrors';
+import { saveTokens } from '@/lib/token';
+import { Role, selectRole } from '@/services/auth';
+
+const ROLE_LABEL: Record<Role, string> = {
+    owner: 'pemilik rumah',
+    foreman: 'mandor',
+};
 
 export default function SelectRole() {
-    const [isOwner, setIsOwner] = useState(true);
+    const { sessionId, fullname } = useLocalSearchParams<{
+        sessionId: string;
+        fullname?: string;
+    }>();
+
+    const [role, setRole] = useState<Role>('owner');
+    const [submitting, setSubmitting] = useState(false);
+
+    const backToRegister = () => router.replace('/register');
+
+    async function submit() {
+        if (submitting) return;
+        setSubmitting(true);
+        try {
+            const res = await selectRole(sessionId, role);
+            await saveTokens(res.accessToken, res.refreshToken);
+            router.replace('/owner/home');
+        } catch (e) {
+            applyApiErrors(e, {
+                fields: [],
+                setFieldError: () => {},
+                actions: {
+                    'sessionId.NOT_FOUND': backToRegister,
+                    'sessionId.INVALID_FORMAT': backToRegister,
+                    'sessionId.REQUIRED': backToRegister,
+                    'sessionId.INVALID_STEP': backToRegister,
+                    'email.ALREADY_EXISTS': () => router.replace('/login'),
+                },
+            });
+        } finally {
+            setSubmitting(false);
+        }
+    }
 
     return (
         <Screen
             header={<AppBar />}
             footer={
                 <Button
-                    value={`Lanjut sebagai ${isOwner ? 'pemilik rumah' : 'mandor'} `}
-                    className='mb-3'
-                    onPress={() => router.replace('/owner/home')}
+                    value={
+                        submitting
+                            ? 'Memproses...'
+                            : `Lanjut sebagai ${ROLE_LABEL[role]}`
+                    }
+                    className={`mb-3 ${submitting ? 'opacity-60' : ''}`}
+                    onPress={submit}
                 />
             }
         >
@@ -26,32 +70,36 @@ export default function SelectRole() {
                 Kamu pakai Mandorku sebagai apa?
             </Text>
             <Text className='mt-2 text-body text-ink-soft '>
-                Halo, Budi. Pilihan ini bisa kamu ganti nanti.
+                {fullname ? `Halo, ${fullname}. ` : 'Halo. '}Pilihan ini bisa
+                kamu ganti nanti.
             </Text>
 
             <View className='mt-5 flex-row rounded-sheet bg-surface p-1 '>
                 <Pressable
-                    onPress={() => setIsOwner(true)}
-                    className={`h-[45px] flex-1 flex-row items-center justify-center gap-x-2 rounded-card ${isOwner ? 'bg-primary-600' : ''}`}
+                    onPress={() => setRole('owner')}
+                    className={`h-[45px] flex-1 flex-row items-center justify-center gap-x-2 rounded-card ${role === 'owner' ? 'bg-primary-600' : ''}`}
                 >
-                    <House size={20} color={isOwner ? '#FFFFFF' : '#6B6B6B'} />
+                    <House
+                        size={20}
+                        color={role === 'owner' ? '#FFFFFF' : '#6B6B6B'}
+                    />
                     <Text
-                        className={`text-body font-semibold ${isOwner ? 'text-white' : 'text-ink-soft'}`}
+                        className={`text-body font-semibold ${role === 'owner' ? 'text-white' : 'text-ink-soft'}`}
                     >
                         Pemilik rumah
                     </Text>
                 </Pressable>
 
                 <Pressable
-                    onPress={() => setIsOwner(false)}
-                    className={`h-[45px] flex-1 flex-row items-center justify-center gap-x-2 rounded-card ${!isOwner ? 'bg-primary-600' : ''}`}
+                    onPress={() => setRole('foreman')}
+                    className={`h-[45px] flex-1 flex-row items-center justify-center gap-x-2 rounded-card ${role === 'foreman' ? 'bg-primary-600' : ''}`}
                 >
                     <HardHat
                         size={20}
-                        color={!isOwner ? '#FFFFFF' : '#6B6B6B'}
+                        color={role === 'foreman' ? '#FFFFFF' : '#6B6B6B'}
                     />
                     <Text
-                        className={`text-body font-semibold ${!isOwner ? 'text-white' : 'text-ink-soft'}`}
+                        className={`text-body font-semibold ${role === 'foreman' ? 'text-white' : 'text-ink-soft'}`}
                     >
                         Mandor
                     </Text>
@@ -59,7 +107,7 @@ export default function SelectRole() {
             </View>
 
             {/* owner */}
-            {isOwner ? (
+            {role === 'owner' ? (
                 <View className='mt-5 '>
                     <Image
                         source={require('../../../assets/images/role-pemilik.jpg')}

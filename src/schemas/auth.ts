@@ -38,3 +38,8 @@ export const otpSchema = z.object({
         .length(6, msg('otp', 'INVALID_LENGTH', { length: 6 })),
 });
 export type OtpForm = z.infer<typeof otpSchema>;
+
+export const selectRoleSchema = z.object({
+    role: z.enum(['owner', 'foreman']),
+});
+export type SelectRoleForm = z.infer<typeof selectRoleSchema>;
