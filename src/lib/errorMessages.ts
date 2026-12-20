@@ -31,7 +31,7 @@ const TEMPLATES: Record<string, (label: string, p?: Params) => string> = {
 };
 
 const CUSTOM: Record<string, string> = {
-    'email.ALREADY_EXISTS': 'Email ini sudah terdaftar. Silakan masuk.',
+    'email.ALREADY_EXISTS': 'Email ini sudah terdaftar',
     'email.NOT_FOUND': 'Email belum terdaftar',
     'password.NOT_MATCH': 'Password salah',
     'otp.EXPIRED': 'Kode OTP sudah kedaluwarsa, kirim ulang kode',

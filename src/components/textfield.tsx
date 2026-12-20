@@ -102,7 +102,9 @@ export function TextField({
             </Animated.View>
 
             {error ? (
-                <Text className='mt-1 text-small text-danger'>{error}</Text>
+                <Text className='mt-1 text-caption font-semibold text-danger'>
+                    {error}
+                </Text>
             ) : null}
         </View>
     );
