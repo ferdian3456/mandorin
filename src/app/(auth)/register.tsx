@@ -8,7 +8,7 @@ import { router } from 'expo-router';
 import { GoogleIcon } from '@/components/icons';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { applyApiErrors } from '@/lib/applyApiErrors';
+import { applyApiErrors } from '@/lib/errors';
 import { SignUpForm, signUpSchema } from '@/schemas/auth';
 import { startSignup } from '@/services/auth';
 

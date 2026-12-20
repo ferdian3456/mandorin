@@ -6,7 +6,7 @@ import { useRef, useState, ComponentRef, useEffect } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import Animated from 'react-native-reanimated';
 import { verifyOtp } from '@/services/auth';
-import { applyApiErrors } from '@/lib/applyApiErrors';
+import { applyApiErrors } from '@/lib/errors';
 import { useShake } from '@/hooks/useShake';
 
 const OTP_LENGTH = 6;

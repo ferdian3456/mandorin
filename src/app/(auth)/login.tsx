@@ -8,10 +8,10 @@ import { TextField } from '@/components/textfield';
 import { GoogleIcon } from '@/components/icons';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { applyApiErrors } from '@/lib/applyApiErrors';
-import { saveTokens } from '@/lib/token';
+import { applyApiErrors } from '@/lib/errors';
 import { signIn } from '@/services/auth';
 import { signInSchema, SignInForm } from '@/schemas/auth';
+import { useAuth } from '@/lib/auth';
 
 export default function Login() {
     const {
@@ -24,11 +24,12 @@ export default function Login() {
         defaultValues: { email: '', password: '' },
     });
 
+    const { setSession } = useAuth();
+
     async function onSubmit(values: SignInForm) {
         try {
             const res = await signIn(values.email, values.password);
-            await saveTokens(res.accessToken, res.refreshToken);
-            router.replace('/owner/home');
+            await setSession(res.accessToken, res.refreshToken);
         } catch (e) {
             applyApiErrors(e, {
                 fields: ['email', 'password'],

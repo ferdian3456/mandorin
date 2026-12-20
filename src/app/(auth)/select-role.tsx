@@ -7,9 +7,9 @@ import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { applyApiErrors } from '@/lib/applyApiErrors';
-import { saveTokens } from '@/lib/token';
+import { applyApiErrors } from '@/lib/errors';
 import { Role, selectRole } from '@/services/auth';
+import { useAuth } from '@/lib/auth';
 
 const ROLE_LABEL: Record<Role, string> = {
     owner: 'pemilik rumah',
@@ -26,14 +26,14 @@ export default function SelectRole() {
     const [submitting, setSubmitting] = useState(false);
 
     const backToRegister = () => router.replace('/register');
+    const { setSession } = useAuth();
 
     async function submit() {
         if (submitting) return;
         setSubmitting(true);
         try {
             const res = await selectRole(sessionId, role);
-            await saveTokens(res.accessToken, res.refreshToken);
-            router.replace('/owner/home');
+            await setSession(res.accessToken, res.refreshToken);
         } catch (e) {
             applyApiErrors(e, {
                 fields: [],

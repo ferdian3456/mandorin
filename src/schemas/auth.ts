@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { msg } from '@/lib/errorMessages';
+import { msg } from '@/lib/errors';
 
 const email = z
     .string()

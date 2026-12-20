@@ -36,6 +36,8 @@ export function verifyOtp(
     });
 }
 
+export type Role = 'owner' | 'foreman';
+
 export type SelecRoleResponse = {
     userId: string;
     fullname: string;
@@ -50,7 +52,7 @@ export type SelecRoleResponse = {
     tokenType: string;
 };
 
-export function selectRole(sessionId: string, role: 'owner' | 'mandor') {
+export function selectRole(sessionId: string, role: Role) {
     return request<SelecRoleResponse>('/auth/signup/select-role', {
         method: 'POST',
         body: { sessionId, role },

@@ -1,4 +1,5 @@
-import { FieldError } from '@/lib/api';
+import Toast from 'react-native-toast-message';
+import { ApiError, FieldError } from '@/lib/api';
 
 type Params = FieldError['params'];
 
@@ -31,7 +32,7 @@ const TEMPLATES: Record<string, (label: string, p?: Params) => string> = {
 };
 
 const CUSTOM: Record<string, string> = {
-    'email.ALREADY_EXISTS': 'Email ini sudah terdaftar',
+    'email.ALREADY_EXISTS': 'Email ini sudah terdaftar. Silakan masuk.',
     'email.NOT_FOUND': 'Email belum terdaftar',
     'password.NOT_MATCH': 'Password salah',
     'otp.EXPIRED': 'Kode OTP sudah kedaluwarsa, kirim ulang kode',
@@ -54,7 +55,40 @@ export function messageFor(err: FieldError): string {
     );
 }
 
-// dipakai di schema zod supaya messagenya sama dengan dari response BE
 export function msg(field: string, code: string, params?: Params) {
     return messageFor({ field, code, params });
+}
+
+type ApplyOptions = {
+    fields: string[];
+    setFieldError: (field: string, message: string) => void;
+    actions?: Record<string, () => void>; // key: 'field.CODE'
+};
+
+function toast(message: string) {
+    Toast.show({ type: 'error', text1: message });
+}
+
+export function applyApiErrors(
+    e: unknown,
+    { fields, setFieldError, actions = {} }: ApplyOptions,
+) {
+    if (!(e instanceof ApiError)) return toast('Terjadi kesalahan, coba lagi');
+    if (e.status === 0) return toast('Tidak ada koneksi internet');
+    if (e.status >= 500) {
+        return toast('Server sedang bermasalah, coba beberapa saat lagi');
+    }
+    if (e.errors.length === 0) return toast('Terjadi kesalahan, coba lagi');
+
+    e.errors.forEach((err) => {
+        const message = messageFor(err);
+
+        if (fields.includes(err.field)) {
+            setFieldError(err.field, message);
+        } else {
+            toast(message);
+        }
+
+        actions[`${err.field}.${err.code}`]?.();
+    });
 }
