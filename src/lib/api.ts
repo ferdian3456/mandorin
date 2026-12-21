@@ -1,5 +1,3 @@
-import { Path } from 'react-native-svg';
-
 const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL;
 
 export type FieldError = {
